@@ -30,13 +30,6 @@ export const LongTitle: Story = {
   },
 };
 
-// The same header in the Red theme. Every story follows the Theme toolbar;
-// this one is set to Red so both themes are a click apart.
-export const RedTheme: Story = {
-  name: 'Red theme',
-  globals: { theme: 'red' },
-};
-
 // The top of an article's page: an ArticleHeader in a Container, then the
 // article in Prose, with Main's gap between them
 export const InContext: StoryObj = {

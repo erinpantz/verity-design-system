@@ -70,13 +70,6 @@ export const LongTitle: Story = {
   },
 };
 
-// The same item in the Red theme. Every story follows the Theme toolbar;
-// this one is set to Red so both themes are a click apart.
-export const RedTheme: Story = {
-  name: 'Red theme',
-  globals: { theme: 'red' },
-};
-
 // How a page uses it: a list (each item an <li>) in a VerticalStack with no
 // gap, under a Section's h2, so each title is an h3. The top borders divide
 // the rows.
