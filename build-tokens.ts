@@ -21,6 +21,7 @@ const CONTAINER_WIDTHS = [
   'main-nav.menu-width',
   'project-card.stack-width',
   'experience-item.stack-width',
+  'article-item.stack-width',
 ];
 
 // Font stacks: Figma font name → CSS font-family list.

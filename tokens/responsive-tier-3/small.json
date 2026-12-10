@@ -759,5 +759,31 @@
         }
       }
     }
+  },
+  "article-item": {
+    "stack-width": {
+      "$type": "dimension",
+      "$value": "800px",
+      "$description": "Below this width, an ArticleItem stacks its date and excerpt under the title; at or above it, they sit side by side (800px). Measured on the item itself, not the screen, like experience-item/stack-width. In Figma, pick Layout to match the item’s width.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "text-max-width": {
+      "$type": "dimension",
+      "$value": "600px",
+      "$description": "The widest an ArticleItem’s text (the date and the excerpt) gets, so the excerpt keeps a readable line length (600px). In a row, the title takes the rest.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
   }
 }
