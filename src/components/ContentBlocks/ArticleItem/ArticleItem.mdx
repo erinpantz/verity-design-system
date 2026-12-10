@@ -1,0 +1,122 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { VerityDocs } from '../../../foundations/VerityDocs';
+import { PropsTable } from '../../../foundations/PropsTable';
+import * as ArticleItemStories from './ArticleItem.stories';
+
+<Meta of={ArticleItemStories} />
+
+<VerityDocs>
+
+# ArticleItem
+
+One article in a list: its title, which links to the article, then its date and an excerpt. Rows divided by lines, like `ExperienceItem`, which stack when they’re narrow.
+
+<Canvas of={ArticleItemStories.Default} />
+
+## When to use
+
+- **For a list of articles,** like “Musings” on Playground, newest first, under a Section’s heading.
+- **Not for a role.** Use `ExperienceItem`, which shares this layout but has a job title and dates, and no link.
+- **Not for a project.** Use `ProjectCard` or `PortfolioCard`, which show the work.
+- **Not for the top of an article’s own page.** Use `ArticleHeader`.
+
+## Accessibility
+
+An ArticleItem renders a `<div>`: the title is a real heading with a link in it, the date is a `<time>`, and the excerpt is a paragraph. It isn’t a list item by itself, so a page makes the list.
+
+- **Put each one in an `<li>`,** inside a `VerticalStack as="ul" gap="none"`, as with ExperienceItem. A screen reader then hears “list, 3 items,” and can move between the articles.
+- **The title is a heading** (`Heading`), `h3` by default, so it sits under the Section’s `h2`, and people can jump from article to article by heading.
+- **Only the title is a link,** so the link’s name is just the title, and a screen reader’s list of links reads as a list of articles. The excerpt stays outside it.
+- **The date is a `<time>`,** whose `dateTime` is the date as you wrote it (`2026-12-10`), so machines read it exactly, and whose text is the date for reading (“Dec 10, 2026”).
+- **The link opens in the same tab,** through `LinkProvider`, so the site’s router handles it.
+
+| Situation | What to do | Example |
+|---|---|---|
+| The list sits under a Section’s heading | Leave `headingLevel` at 3 | Section “Musings,” then each title as an `h3` |
+| The list is the page’s top level, with no Section heading above it | `headingLevel={2}` | Rarely: a page that’s only a list of articles |
+| Writing the date | `YYYY-MM-DD`, the day it was published. ArticleItem formats it. | `"2026-12-10"`, shown as “Dec 10, 2026” |
+| Writing the excerpt | One paragraph, in the first person, that says what the article is about. Cut it to length before you pass it: ArticleItem shows all of it. | “I’ve never written JavaScript, but I review it every week now.” |
+| Writing the title | Sentence case, no period, as on the article’s own page | “Learning to read code as a designer” |
+
+<Canvas of={ArticleItemStories.InASection} />
+
+## Layout
+
+The item’s own width decides its layout, not the screen’s, like `ExperienceItem`:
+
+| Item width | Layout |
+|---|---|
+| At or above `--verity-article-item-stack-width` (800) | **Row:** the title on the left, taking what the text leaves; the date and excerpt on the right, `--verity-article-item-text-max-width` (600) wide while there’s room; at least `--verity-spacing-lg` between them |
+| Below it | **Stacked:** the date and excerpt under the title, `--verity-spacing-sm` apart |
+
+The text is never wider than 600, so the excerpt keeps a readable line length, stacked or not. A long title wraps within its side of the row, and its underline follows each line.
+
+<Canvas of={ArticleItemStories.Stacked} />
+
+<Canvas of={ArticleItemStories.LongTitle} />
+
+- **In a column Section** (880 wide), it’s a row on XL and Large, with the title in 232 of it, and stacked on Medium and Small.
+- **Shared with `ExperienceItem`:** the border, the padding, and the row or stack come from one internal layout (`SplitItem`, not exported), so the two lists can’t drift apart. Each keeps its own tokens.
+- **How the switch works:** a container query can’t read a custom property, so `npm run tokens` writes the stack width out once per breakpoint (in `container-widths.generated.module.css`), and the layout has one container query for each, inside that breakpoint’s media query. It’s all CSS, so the first paint is right before JavaScript runs.
+
+## States
+
+The title is a `Link`, so it has Link’s states, in the heading’s text style. There’s no disabled state: an article in the list always has a page.
+
+| State | What changes | Tokens |
+|---|---|---|
+| Default | The link color, underlined | `--verity-link-color-content-default` |
+| Visited | The visited color, underlined | `--verity-link-color-content-visited` |
+| Hover | The hover color | `--verity-link-color-content-hover` |
+| Focus | A ring around each line of the title, 2 away from the text | `--verity-color-border-focus`, `--verity-focus-ring-width`, `--verity-focus-ring-offset` |
+| Active | The active color | `--verity-link-color-content-active` |
+
+<Canvas of={ArticleItemStories.RedTheme} />
+
+## Text
+
+| Part | Text style | Color |
+|---|---|---|
+| The title | `heading-3` (from `Heading`), underlined (from `Link`) | `--verity-link-color-content-*` |
+| The date | `meta-default` | `--verity-color-content-subtle` |
+| The excerpt | `body-lg` | `--verity-color-content-subtle` |
+
+**The title takes the heading’s style.** `Link` takes its font from the text around it, so inside `Heading` it’s `heading-3` (or `heading-2`), and it keeps its own colors, underline, and focus ring.
+
+**Contrast.** The title is large text, so it needs 3:1 against the page; the default link color has 5.9:1 in Blue and 5.2:1 in Red, and its hover and active color, 8.6:1 and 8.7:1. The focus ring has 5.9:1 in Blue and 5.2:1 in Red.
+
+**The date** is formatted the same way everywhere it appears, “Dec 10, 2026,” in US English, and always in UTC, so the day doesn’t shift with the reader’s time zone. It’s shared with `ArticleHeader`. A date that isn’t `YYYY-MM-DD` shows as written, without `dateTime`, rather than breaking the page.
+
+**The excerpt** is one paragraph, with even line breaks (`text-wrap: pretty`), so a last line isn’t left with one short word. ArticleItem never shortens it: the site writes and cuts it.
+
+## Space
+
+| Space | Token |
+|---|---|
+| Above and below the row | `--verity-padding-lg` |
+| At the sides | None: the row lines up with the content around it |
+| The line along its top | `--verity-border-width-sm` in `--verity-color-border-subtle` |
+| Between the title and the text, in a row | At least `--verity-spacing-lg` |
+| Between the title and the text, stacked | `--verity-spacing-sm` |
+| Between the date and the excerpt | `--verity-spacing-xs` |
+| The text’s widest | `--verity-article-item-text-max-width` (600) |
+
+It has no background and adds no space outside itself: the list puts the rows together with no gap, so the top lines divide them.
+
+## Props
+
+<PropsTable of={ArticleItemStories} />
+
+## In Figma
+
+| Figma | Code |
+|---|---|
+| Component `ArticleItem`, on the Content blocks page | `<ArticleItem />` |
+| The exposed `Title` heading | `heading`, and `headingLevel` for its level |
+| Property `Date` | `date`, written `YYYY-MM-DD`. Figma shows it formatted, as “Dec 10, 2026.” |
+| Property `Excerpt` | `excerpt` |
+| Property `Layout` (`row`, `stacked`) | No prop: the item’s own width decides. Figma previews both. |
+| The title’s look | Figma shows the title as plain heading text. In code it’s a `Link`, so it’s in the link color and underlined, with Link’s states. |
+| Not in Figma | `href`, where the title links to, and the list around the items (`VerticalStack as="ul"`, each item in an `<li>`) |
+
+</VerityDocs>

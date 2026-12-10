@@ -59,6 +59,9 @@ src/
       <Component>.stories.tsx
       <Component>.mdx        docs page, made from templates/ComponentDocs.mdx
       index.ts
+    ContentBlocks/ArticleDate/  an article's date as ArticleItem and ArticleHeader show it: the
+                           formatting helper and the <time> (not a component: no stories or
+                           docs page, and not exported)
     ContentBlocks/SplitItem/  the layout ExperienceItem and ArticleItem share: the top border,
                            the padding, and the row or stack, from each one's own tokens
                            (not a component: no stories or docs page, and not exported)

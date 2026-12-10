@@ -1,0 +1,12 @@
+/* ArticleItem's own parts. Its layout (the top border, the padding, and the
+   row or stack, from article-item/stack-width and
+   article-item/text-max-width) is SplitItem's, shared with ExperienceItem.
+   The date and the excerpt are SplitItem's text column, spacing/xs apart.
+   The date is ArticleDate's, shared with ArticleHeader. */
+
+/* The excerpt is a ParagraphGroup in body/lg (Text/Paragraphs), like
+   ExperienceItem's description, which sets its font and its even line
+   breaks. This sets its color. */
+.excerpt {
+  color: var(--verity-color-content-subtle);
+}
