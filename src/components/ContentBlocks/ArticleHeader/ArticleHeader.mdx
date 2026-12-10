@@ -1,0 +1,73 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { VerityDocs } from '../../../foundations/VerityDocs';
+import { PropsTable } from '../../../foundations/PropsTable';
+import * as ArticleHeaderStories from './ArticleHeader.stories';
+
+<Meta of={ArticleHeaderStories} />
+
+<VerityDocs>
+
+# ArticleHeader
+
+The top of an article’s page: the title, the page’s only `<h1>`, then the date it was published. Quieter than `CaseStudyHeader`, so a page made for reading opens calmly.
+
+<Canvas of={ArticleHeaderStories.Default} />
+
+## When to use
+
+- **At the top of an article’s own page,** in a `Container`, before the article’s `Prose`.
+- **Not for a case study.** Use `CaseStudyHeader`, with its larger title and facts about the project.
+- **Not for an article in a list.** Use `ArticleItem`, which links to the article.
+
+## Accessibility
+
+An ArticleHeader renders a `<header>`: the title is the page’s `<h1>`, and the date is a `<time>`. There’s nothing to focus in it.
+
+- **The title is always the page’s `<h1>`,** so it’s what screen reader users hear first and what the page is called in its outline. Don’t put another `<h1>` on the page; headings in the article start at `<h2>`.
+- **The date is a `<time>`,** whose `dateTime` is the date as you wrote it (`2026-12-10`), so machines read it exactly, and whose text is the date for reading (“Dec 10, 2026”).
+
+| Situation | What to do | Example |
+|---|---|---|
+| Writing the title | Sentence case, no period, the same as in the article list | “Learning to read code as a designer” |
+| Writing the date | `YYYY-MM-DD`, the day it was published. ArticleHeader formats it. | `"2026-12-10"`, shown as “Dec 10, 2026” |
+| Headings in the article | Start at `##` in Markdown (`<h2>`) | “Start with the names” as an `<h2>` |
+
+<Canvas of={ArticleHeaderStories.InContext} />
+
+## Text
+
+| Part | Text style | Color |
+|---|---|---|
+| The title | `heading-1` (from `Heading`) | `--verity-color-content-default` |
+| The date | `meta-default` | `--verity-color-content-subtle` |
+
+**The title** is `heading-1`, not the `display-default` of `CaseStudyHeader` and `Hero`: a reading page shouldn’t open as loud as a case study. A long title wraps.
+
+**The date** is formatted the same way as in `ArticleItem`, “Dec 10, 2026,” in US English, and always in UTC, so the day doesn’t shift with the reader’s time zone. A date that isn’t `YYYY-MM-DD` shows as written, without `dateTime`, rather than breaking the page.
+
+<Canvas of={ArticleHeaderStories.LongTitle} />
+
+<Canvas of={ArticleHeaderStories.RedTheme} />
+
+## Space
+
+| Space | Token |
+|---|---|
+| Between the title and the date | `--verity-spacing-sm` |
+| Its widest | `--verity-content-column-width` (880) |
+
+It sits in the content column, with no width option, and adds no space outside itself: the page’s `Main` puts the gap between it and the article.
+
+## Props
+
+<PropsTable of={ArticleHeaderStories} />
+
+## In Figma
+
+| Figma | Code |
+|---|---|
+| Component `ArticleHeader`, on the Content blocks page | `<ArticleHeader />` |
+| The `Heading`, level 1 | `heading`. Always level 1, so there’s no level to set. |
+| Property `Date` | `date`, written `YYYY-MM-DD`. Figma shows it formatted, as “Dec 10, 2026.” |
+
+</VerityDocs>

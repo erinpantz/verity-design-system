@@ -1,0 +1,11 @@
+/* The title, then the date, spacing/sm apart: the space Spacing and rhythm
+   puts between a heading and what follows it. At most the content column
+   wide, and no space outside itself; its gap is the only space between its
+   parts. */
+
+.articleHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--verity-spacing-sm);
+  max-inline-size: var(--verity-content-column-width);
+}
