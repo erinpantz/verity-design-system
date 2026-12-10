@@ -59,6 +59,9 @@ src/
       <Component>.stories.tsx
       <Component>.mdx        docs page, made from templates/ComponentDocs.mdx
       index.ts
+    ContentBlocks/SplitItem/  the layout ExperienceItem and ArticleItem share: the top border,
+                           the padding, and the row or stack, from each one's own tokens
+                           (not a component: no stories or docs page, and not exported)
     Media/Playback/        the playback rules and pause button Animation and Video share
                            (not a component: no stories or docs page, and not exported)
     Navigation/NavIcon/    the nav icons' poses and accent colors NavItem and NavCard share

@@ -61,6 +61,7 @@ The credentials are never wider than 600, so the description keeps a readable li
 - **In a column Section** (880 wide), it’s a row on XL and Large, with the company in 232 of it, and stacked on Medium and Small.
 - **In a wide Section,** the company gets the extra width.
 - **How the switch works:** a container query can’t read a custom property, so `npm run tokens` writes the stack width out once per breakpoint (in `container-widths.generated.module.css`), and the item’s CSS has one container query for each, inside that breakpoint’s media query. It’s all CSS, so the first paint is right before JavaScript runs.
+- **Shared with `ArticleItem`:** the border, the padding, and the row or stack come from one internal layout (`SplitItem`, not exported), so the two lists can’t drift apart. Each keeps its own tokens.
 
 <Canvas of={ExperienceItemStories.InAWideSection} />
 

@@ -1,0 +1,124 @@
+/* The layout ExperienceItem and ArticleItem share: one item in a list, with
+   a top border, padding/lg above and below, no side padding and no
+   background, so a list of them reads as rows divided by lines.
+
+   Layout follows the item's own width, not the screen's:
+   - stacked (below the stack width): the text column under the lead,
+     spacing/sm apart.
+   - row (at or above it): the lead fills the left, and the text column sits
+     on the right, at its max width, at least spacing/lg away.
+   The text column is never wider than its max width.
+
+   Each component keeps its own Tier 3 tokens (experience-item/*,
+   article-item/*), picked by SplitItem's tokens prop, which adds the class
+   of the same name. A container query can't read a custom property, so
+   npm run tokens writes each stack width out once per breakpoint
+   (container-widths.generated.module.css), and each @container rule sits in
+   its breakpoint's @media rule, as in ProjectCard. So each component has
+   its own container name and its own four rules, below. A new component
+   that uses SplitItem adds its stack width to CONTAINER_WIDTHS in
+   build-tokens.ts, a class here, and its four rules. It's all CSS, so the
+   first paint is right before JavaScript runs. */
+
+@value medium, large, xl from '../../../styles/breakpoints.generated.module.css';
+@value experienceItemStackWidthSmall, experienceItemStackWidthMedium from '../../../styles/container-widths.generated.module.css';
+@value experienceItemStackWidthLarge, experienceItemStackWidthXL from '../../../styles/container-widths.generated.module.css';
+@value articleItemStackWidthSmall, articleItemStackWidthMedium from '../../../styles/container-widths.generated.module.css';
+@value articleItemStackWidthLarge, articleItemStackWidthXL from '../../../styles/container-widths.generated.module.css';
+
+/* The item is the container its layout follows */
+.splitItem {
+  padding-block: var(--verity-padding-lg);
+  border-block-start: var(--verity-border-width-sm) solid var(--verity-color-border-subtle);
+}
+
+/* Each component's tokens: its container name and its text column's max width */
+.experience-item {
+  container: experience-item / inline-size;
+  --text-max-width: var(--verity-experience-item-credentials-max-width);
+}
+
+.article-item {
+  container: article-item / inline-size;
+  --text-max-width: var(--verity-article-item-text-max-width);
+}
+
+/* Stacked, the default */
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--verity-spacing-sm);
+}
+
+.lead {
+  min-inline-size: 0;
+}
+
+/* The text column: its parts, one above the other */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--verity-spacing-xs);
+  max-inline-size: var(--text-max-width);
+}
+
+/* A row, at or above the stack width: the lead takes what the text column
+   leaves, and the text column keeps its max width as long as there's room.
+   One rule per breakpoint, each with that breakpoint's stack width, for
+   each component. */
+
+@media not medium {
+  @container experience-item (width >= experienceItemStackWidthSmall) {
+    .layout { flex-direction: row; gap: var(--verity-spacing-lg); }
+    .lead { flex: 1 1 0; }
+    .text { flex: 0 1 var(--text-max-width); }
+  }
+
+  @container article-item (width >= articleItemStackWidthSmall) {
+    .layout { flex-direction: row; gap: var(--verity-spacing-lg); }
+    .lead { flex: 1 1 0; }
+    .text { flex: 0 1 var(--text-max-width); }
+  }
+}
+
+@media medium and (not large) {
+  @container experience-item (width >= experienceItemStackWidthMedium) {
+    .layout { flex-direction: row; gap: var(--verity-spacing-lg); }
+    .lead { flex: 1 1 0; }
+    .text { flex: 0 1 var(--text-max-width); }
+  }
+
+  @container article-item (width >= articleItemStackWidthMedium) {
+    .layout { flex-direction: row; gap: var(--verity-spacing-lg); }
+    .lead { flex: 1 1 0; }
+    .text { flex: 0 1 var(--text-max-width); }
+  }
+}
+
+@media large and (not xl) {
+  @container experience-item (width >= experienceItemStackWidthLarge) {
+    .layout { flex-direction: row; gap: var(--verity-spacing-lg); }
+    .lead { flex: 1 1 0; }
+    .text { flex: 0 1 var(--text-max-width); }
+  }
+
+  @container article-item (width >= articleItemStackWidthLarge) {
+    .layout { flex-direction: row; gap: var(--verity-spacing-lg); }
+    .lead { flex: 1 1 0; }
+    .text { flex: 0 1 var(--text-max-width); }
+  }
+}
+
+@media xl {
+  @container experience-item (width >= experienceItemStackWidthXL) {
+    .layout { flex-direction: row; gap: var(--verity-spacing-lg); }
+    .lead { flex: 1 1 0; }
+    .text { flex: 0 1 var(--text-max-width); }
+  }
+
+  @container article-item (width >= articleItemStackWidthXL) {
+    .layout { flex-direction: row; gap: var(--verity-spacing-lg); }
+    .lead { flex: 1 1 0; }
+    .text { flex: 0 1 var(--text-max-width); }
+  }
+}
