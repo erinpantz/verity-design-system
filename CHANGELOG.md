@@ -4,6 +4,21 @@ Every release of Verity, newest first. The format follows [Keep a Changelog](htt
 
 Sites install Verity by tag (for example `github:erinpantz/verity-design-system#v0.3.0`), so a site only changes when it moves to a new tag on purpose.
 
+## [0.11.8] – 2026-12-10
+
+Two components for the site’s articles: a list of them, like “Musings” on Playground, and the top of each article’s page.
+
+### Added
+
+- **ArticleItem** (Content blocks): one article in a list. Its title is a `Link` in a `Heading` (`h3` by default, or `headingLevel={2}`), so it takes the heading’s text style, keeps Link’s underline, states, and focus ring, and goes through `LinkProvider`, in the same tab. Only the title is a link, so the link’s name is just the title. Then its date and an excerpt (`body-lg`, `color/content/subtle`), which ArticleItem never shortens. It’s a row at or above `article-item/stack-width` (800), measured on the item itself, and stacked below it, with the text at most `article-item/text-max-width` (600). A page puts each one in an `<li>` of a `VerticalStack as="ul" gap="none"`, as with ExperienceItem.
+- **ArticleHeader** (Content blocks): the top of an article’s page, a `<header>` with the title as the page’s `<h1>` (`heading-1`, quieter than CaseStudyHeader’s display title), then the date, `spacing/sm` apart, at most the content column wide.
+- **Dates:** both take `date` as `YYYY-MM-DD` and render a `<time dateTime="2026-12-10">Dec 10, 2026</time>`, in `meta-default` and `color/content/subtle`, formatted by one shared helper in US English and in UTC, so the day never shifts with the reader’s time zone. A date that isn’t `YYYY-MM-DD` shows as written rather than breaking the page.
+- **Tokens:** `article-item/stack-width` and `article-item/text-max-width`, from Figma.
+
+### Changed
+
+- **ExperienceItem:** its layout (the top border, `padding/lg`, and the row or stack) is now an internal piece, `SplitItem`, shared with ArticleItem, so the two lists can’t drift apart. Each keeps its own tokens. ExperienceItem looks and behaves exactly as before: its stories match pixel for pixel at every breakpoint, in both themes.
+
 ## [0.11.7] – 2026-11-25
 
 ExperienceItem’s description can link to proof of a role’s work.
